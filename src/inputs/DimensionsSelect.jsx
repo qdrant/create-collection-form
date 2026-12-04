@@ -11,8 +11,15 @@ import Description from "./Description.jsx";
 const CUSTOM = "custom";
 const CUSTOM_SELECT_WIDTH = 130;
 // The select and the custom input form one control: the shared edge has square corners.
-const JOINED_RIGHT = { borderTopRightRadius: 0, borderBottomRightRadius: 0 };
-const JOINED_LEFT = { borderTopLeftRadius: 0, borderBottomLeftRadius: 0 };
+// CCFormInputBase rounds its corners under `&[variant='outlined']`, so the override needs
+// that selector with a doubled class to outrank it.
+const OUTLINED = "&&[variant='outlined']";
+const JOINED_RIGHT = {
+  [OUTLINED]: { borderTopRightRadius: 0, borderBottomRightRadius: 0 },
+};
+const JOINED_LEFT = {
+  [OUTLINED]: { borderTopLeftRadius: 0, borderBottomLeftRadius: 0 },
+};
 
 /**
  * A dropdown of the sizes common embedding models output, plus "Custom",
