@@ -5,24 +5,13 @@ export const elements = {
   "dense-vector-configuration": {
     elements: [
       {
-        type: "number-with-suggestions",
+        type: "dimensions-select",
         title: "Choose Dimensions",
         name: "dimensions",
         required: true,
-        suggestions: [
-          {
-            label: "CLIP",
-            value: 512,
-          },
-          {
-            label: "openai-ai/text-embedding-3-small",
-            value: 1536,
-          },
-          {
-            label: "openai-ai/text-embedding-3-large",
-            value: 3072,
-          },
-        ],
+        // The sizes common embedding models output. Any other size is entered as a custom one.
+        options: [256, 384, 512, 768, 1024, 1536, 3072, 4096],
+        max: 65536,
       },
       {
         type: "dropdown",
