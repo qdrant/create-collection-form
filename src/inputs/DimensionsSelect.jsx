@@ -101,6 +101,7 @@ const DimensionsSelect = ({ config, stepData, onChange }) => {
         </Select>
         {custom && (
           // Its own FormControl: MUI expects one input per FormControl.
+          // The input box stretches to the select's height: MUI sizes a bare input 1px shorter.
           <FormControl sx={{ flex: 1, minWidth: 0 }}>
             <CCFormInputBase
               variant="outlined"
@@ -113,7 +114,7 @@ const DimensionsSelect = ({ config, stepData, onChange }) => {
                 inputMode: "numeric",
                 "aria-label": "Custom Dimensions",
               }}
-              sx={{ ml: "-1px", ...JOINED_LEFT }}
+              sx={{ flex: 1, ml: "-1px", ...JOINED_LEFT }}
             />
           </FormControl>
         )}
