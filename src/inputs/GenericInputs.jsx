@@ -3,6 +3,7 @@ import PropTypes from "prop-types";
 import components from "./components-map.jsx";
 import { Fragment, useEffect } from "react";
 import { checkCompleted } from "./checkCompleted.js";
+import { sizeError } from "./sizeError.js";
 
 const GenericInputs = function ({
   config,
@@ -32,7 +33,9 @@ const GenericInputs = function ({
         }
 
         const isElementRequired = elementConfig.required === true;
-        let isElementCompleted = checkCompleted(elementData, isElementRequired);
+        let isElementCompleted =
+          checkCompleted(elementData, isElementRequired) &&
+          !sizeError(elementData, elementConfig.max);
 
         allElementsCompleted = allElementsCompleted && isElementCompleted;
 
